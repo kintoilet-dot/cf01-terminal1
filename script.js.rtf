@@ -1,0 +1,284 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2869
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 const input = document.getElementById("input");\
+const output = document.getElementById("output");\
+\
+let stage = "login_id";\
+let openedFiles = new Set();\
+let isTyping = false;\
+\
+const files = \{\
+\
+  "LOG_01": [\
+    "=== SYSTEM LOG 01 ===",\
+    "Timestamp: 23:18",\
+    "",\
+    "Motion detection triggered along the south rail line.",\
+    "Camera ID: RY-04",\
+    "",\
+    "Subject identified: Detective Elias Finch.",\
+    "",\
+    "No visible signs of struggle.",\
+    "Movement pattern appears controlled and deliberate.",\
+    "",\
+    "Subject pauses multiple times.",\
+    "Behavior suggests environmental awareness.",\
+    "",\
+    "Deviation detected from primary rail route.",\
+    "Subject moves toward restricted loading sector.",\
+    "",\
+    "Environmental audio scan:",\
+    "- Continuous low-frequency water movement",\
+    "- Metallic echo (possibly container movement)",\
+    "",\
+    "Thermal scan:",\
+    "- No additional individuals detected in immediate vicinity",\
+    "",\
+    "Final visual confirmation:",\
+    "Subject positioned near large warehouse structures facing water access.",\
+    "",\
+    "Signal interference detected at 23:19.",\
+    "Feed terminated unexpectedly."\
+  ],\
+\
+  "EMAIL_01": [\
+    "=== INTERNAL EMAIL THREAD ===",\
+    "From: Captain R. Miller",\
+    "To: Logistics Division",\
+    "",\
+    "All late-night freight clearances are to be processed without delay.",\
+    "",\
+    "Any irregular routing should be considered authorized under special directive.",\
+    "",\
+    "No additional logging is required for these shipments.",\
+    "",\
+    "--------------------------------",\
+    "REPLY:",\
+    "",\
+    "Sir, multiple shipments are being redirected through the south rail line.",\
+    "These entries do not match registered manifests.",\
+    "",\
+    "Requesting confirmation before proceeding further.",\
+    "",\
+    "--------------------------------",\
+    "RESPONSE:",\
+    "",\
+    "Process them.",\
+    "",\
+    "Do not log deviations.",\
+    "Do not escalate this again.",\
+    "",\
+    "- R. Miller"\
+  ],\
+\
+  "NOTE_01": [\
+    "=== PERSONAL NOTES (FINCH) ===",\
+    "",\
+    "This pattern isn't random.",\
+    "",\
+    "Every route I trace leads back to the same sector.",\
+    "",\
+    "Warehouse identifiers repeating.",\
+    "WH-7 appears consistently.",\
+    "",\
+    "Checked official records \'97 almost nothing listed.",\
+    "Minimal documentation. No inspection logs.",\
+    "",\
+    "That alone is wrong.",\
+    "",\
+    "Cross-reference summary:",\
+    "- Rail access confirmed",\
+    "- Water proximity confirmed",\
+    "- Limited surveillance coverage",\
+    "",\
+    "This is structured.",\
+    "",\
+    "If I'm right\'85",\
+    "this isn't just corruption.",\
+    "",\
+    "It's controlled movement."\
+  ],\
+\
+  "AUDIO_01": [\
+    "=== AUDIO TRANSCRIPT ===",\
+    "",\
+    "...yeah, I'm at the site now.",\
+    "",\
+    "This doesn't match the official report.",\
+    "",\
+    "There's way more movement here than there should be.",\
+    "",\
+    "Rail access is active.",\
+    "Shipments are coming in \'97 no logging, no inspection.",\
+    "",\
+    "...hold on...",\
+    "",\
+    "(background noise \'97 metal impact)",\
+    "",\
+    "Someone's here.",\
+    "",\
+    "(pause)",\
+    "",\
+    "If anything happens\'97",\
+    "",\
+    "Follow what I was working on.",\
+    "",\
+    "Everything connects to this place.",\
+    "",\
+    "(audio cuts abruptly)"\
+  ]\
+\};\
+\
+// typing effect\
+function typeLine(text, delay = 15) \{\
+  return new Promise(resolve => \{\
+    const line = document.createElement("div");\
+    output.appendChild(line);\
+\
+    let i = 0;\
+    function typing() \{\
+      if (i < text.length) \{\
+        line.textContent += text[i];\
+        i++;\
+        setTimeout(typing, delay);\
+      \} else \{\
+        resolve();\
+      \}\
+    \}\
+    typing();\
+  \});\
+\}\
+\
+async function printLines(lines) \{\
+  isTyping = true;\
+  for (let line of lines) \{\
+    await typeLine(line);\
+  \}\
+  isTyping = false;\
+\}\
+\
+function print(text = "") \{\
+  const line = document.createElement("div");\
+  line.textContent = text;\
+  output.appendChild(line);\
+\}\
+\
+// intro\
+print("CPD TERMINAL");\
+print("NODE: CF01");\
+print("");\
+print("ENTER USER ID:");\
+\
+input.addEventListener("keydown", async function(e) \{\
+  if (e.key !== "Enter" || isTyping) return;\
+\
+  const raw = input.value;\
+  const value = raw.trim();\
+  const cmd = value.toLowerCase();\
+\
+  print("> " + value);\
+  input.value = "";\
+\
+  // LOGIN\
+  if (stage === "login_id") \{\
+    if (cmd === "ef-6192") \{\
+      print("USER ACCEPTED");\
+      print("ENTER ACCESS CODE:");\
+      stage = "login_pass";\
+    \} else \{\
+      print("INVALID USER ID");\
+    \}\
+    return;\
+  \}\
+\
+  if (stage === "login_pass") \{\
+    if (cmd === "lena") \{\
+      print("ACCESS GRANTED");\
+      print("");\
+      print("Type 'help' to begin.");\
+      stage = "terminal";\
+    \} else \{\
+      print("ACCESS DENIED");\
+    \}\
+    return;\
+  \}\
+\
+  // COMMANDS\
+  if (stage === "terminal") \{\
+\
+    if (cmd === "help") \{\
+      print("Commands:");\
+      print("- list");\
+      print("- open [file]");\
+      print("- scan");\
+      print("- clear");\
+      return;\
+    \}\
+\
+    if (cmd === "list") \{\
+      print("Available files:");\
+      Object.keys(files).forEach(f => print("- " + f.toLowerCase()));\
+      return;\
+    \}\
+\
+    if (cmd.startsWith("open")) \{\
+      const name = cmd.split(" ")[1]?.toUpperCase();\
+\
+      if (files[name]) \{\
+        print("");\
+        print("Opening " + name + "...");\
+        print("");\
+        await printLines(files[name]);\
+        print("");\
+        openedFiles.add(name);\
+\
+        if (openedFiles.size === Object.keys(files).length) \{\
+          print("...");\
+          print("SYSTEM NOTICE:");\
+          print("New data correlation available.");\
+          print("Use 'scan' to proceed.");\
+        \}\
+\
+      \} else \{\
+        print("File not found.");\
+      \}\
+      return;\
+    \}\
+\
+    if (cmd === "scan") \{\
+      if (openedFiles.size === Object.keys(files).length) \{\
+        print("");\
+        print("Running correlation scan...");\
+        await printLines([\
+          "",\
+          "Cross-referencing all data...",\
+          "",\
+          "Rail movement confirmed.",\
+          "Water proximity confirmed.",\
+          "Warehouse ID correlation detected.",\
+          "",\
+          "MATCH FOUND:",\
+          "WH-7",\
+          "",\
+          "Location confirmed."\
+        ]);\
+      \} else \{\
+        print("Insufficient data.");\
+      \}\
+      return;\
+    \}\
+\
+    if (cmd === "clear") \{\
+      output.innerHTML = "";\
+      return;\
+    \}\
+\
+    print("Unknown command.");\
+    print("Type 'help'");\
+  \}\
+\});}
